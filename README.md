@@ -1,15 +1,15 @@
 # QuotaLedger — API Cost, Quota & Guardrail Control Plane
 
-MERN Stack + Gemini AI implementation of **QuotaLedger** (`QL-SRS-1.0` & `QL-PRD-1.0`).
+MERN Stack + Gemini AI implementation of **QuotaLedger**.
 
 ## Features
-- **Scoped API Key Lifecycle (`FR-01`)**: Environment-prefixed keys (`ql_dev_...`, `ql_staging_...`, `ql_prod_...`), one-time plaintext secret reveal, SHA-256 `keyHash` + `keyPrefix` persistence.
-- **Idempotency Replay Protection (`FR-02`)**: Duplicate `X-Idempotency-Key` requests replay prior status/decision with `X-Idempotent-Replay: true` and zero duplicate unit deductions.
-- **Rolling 60s Sliding-Window Burst Limits (`FR-03`)**: HTTP `429` with `Retry-After` header in seconds and `RATE_LIMITED` telemetry logging.
-- **Atomic Monthly Quota Locking (`FR-04`)**: Conditional `findOneAndUpdate` guarantees zero double-deduction under parallel burst concurrency.
-- **Graceful Tier Degradation (`FR-05`)**: Supports `HARD_REJECT_429`, `DOWNGRADE_TIER` (bills `ceil(requestedUnits * 0.25)`, sets `X-Quota-Degraded: true`), and `SOFT_ALERT_ONLY`.
-- **Non-Blocking Telemetry (`FR-06`)**: `UsageEvent` records are written on response `finish` event.
-- **Debounced Gemini AI Anomaly Analyzer (`FR-07`)**: Detects >= 3x hourly burn spikes and retry storms, debounced to at most 1 call per key per 30 minutes, with structured JSON schema output (`@google/genai`) and safe heuristic fallback.
+- **Scoped API Key Lifecycle **: Environment-prefixed keys (`ql_dev_...`, `ql_staging_...`, `ql_prod_...`), one-time plaintext secret reveal, SHA-256 `keyHash` + `keyPrefix` persistence.
+- **Idempotency Replay Protection**: Duplicate `X-Idempotency-Key` requests replay prior status/decision with `X-Idempotent-Replay: true` and zero duplicate unit deductions.
+- **Rolling 60s Sliding-Window Burst Limits**: HTTP `429` with `Retry-After` header in seconds and `RATE_LIMITED` telemetry logging.
+- **Atomic Monthly Quota Locking**: Conditional `findOneAndUpdate` guarantees zero double-deduction under parallel burst concurrency.
+- **Graceful Tier Degradation**: Supports `HARD_REJECT_429`, `DOWNGRADE_TIER` (bills `ceil(requestedUnits * 0.25)`, sets `X-Quota-Degraded: true`), and `SOFT_ALERT_ONLY`.
+- **Non-Blocking Telemetry**: `UsageEvent` records are written on response `finish` event.
+- **Debounced Gemini AI Anomaly Analyzer**: Detects >= 3x hourly burn spikes and retry storms, debounced to at most 1 call per key per 30 minutes, with structured JSON schema output (`@google/genai`) and safe heuristic fallback.
 - **FinOps Control Plane UI**: Overview Burn Monitor (Recharts), API Keys & Guardrails, Telemetry Explorer, AI Anomaly Feed (with one-click limit application), and Live Traffic Simulator.
 
 ## Prerequisites
